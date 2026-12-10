@@ -136,4 +136,19 @@ async function connect(form: FormData): Promise<void> {
   sessionSave(); state.api = new FtwApi(state.endpoint, state.deviceId, state.token); renderShell("Connecting to the device…");
 }
 
-if (state.endpoint && state.deviceId && state.token) { state.api = new FtwApi(state.endpoint, state.deviceId, state.token); renderShell(); } else renderConnection();
+function decodeInvite(encoded: string): Record<string, unknown> | null {
+  try {
+    const normalized = encoded.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(encoded.length / 4) * 4, "=");
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(normalized), (character) => character.charCodeAt(0))));
+  } catch { return null; }
+}
+function renderJoinLanding(encoded: string): void {
+  const invite = decodeInvite(encoded);
+  const appLink = `ftw://join?invite=${encodeURIComponent(encoded)}`;
+  app.innerHTML = `<main class="connect-page join-page"><section class="brand-block"><div class="brand-mark">FTW</div><div><p class="eyebrow">RING / OFFLINE JOIN</p><h1>Join an FTW Ring.</h1></div></section><p class="lede">This invitation can be opened without internet. The FTW Ring app verifies the parent signature on the phone before any local transport is used.</p><section class="panel form-panel"><div class="join-fact"><span>Network</span><strong>${esc(invite?.network_id || "Invitation received")}</strong></div><div class="join-fact"><span>Parent phone</span><strong>${esc(invite?.parent_device_id || "Signed parent identity")}</strong></div><div class="join-fact"><span>Available routes</span><strong>Wi-Fi Aware · BLE · local Wi-Fi · internet</strong></div><a class="primary join-link" href="${esc(appLink)}">Open in FTW Ring app <span aria-hidden="true">→</span></a><button class="secondary" id="copy-join-link">Copy app link</button><p class="inline-status">If the app is not installed, install FTW Ring first, then open this link again. The website does not connect to random nearby phones.</p></section></main>`;
+  document.querySelector<HTMLButtonElement>("#copy-join-link")?.addEventListener("click", () => { navigator.clipboard?.writeText(appLink); });
+}
+
+const inviteParam = new URLSearchParams(window.location.search).get("invite");
+if (inviteParam) renderJoinLanding(inviteParam);
+else if (state.endpoint && state.deviceId && state.token) { state.api = new FtwApi(state.endpoint, state.deviceId, state.token); renderShell(); } else renderConnection();

@@ -5,6 +5,15 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
     <application android:theme="@style/Theme.FtwRing" android:label="FTW Ring" android:allowBackup="false" android:supportsRtl="true" android:usesCleartextTraffic="false">
         <activity android:name=".EnrollmentActivity" android:exported="false" />
+        <activity android:name=".ParentInviteActivity" android:exported="false" />
+        <activity android:name=".JoinActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ftw" android:host="join" />
+            </intent-filter>
+        </activity>
         <activity android:name=".SyncAuthorizationActivity" android:exported="false" />
         <activity android:name=".RetentionPolicyActivity" android:exported="false" />
         <activity android:name=".EventDetailActivity" android:exported="false" />

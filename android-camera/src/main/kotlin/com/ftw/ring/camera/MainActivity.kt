@@ -60,6 +60,8 @@ class MainActivity : AppCompatActivity() {
         binding.retentionButton.setOnClickListener { startActivity(Intent(this, RetentionPolicyActivity::class.java)) }
         binding.syncButton.setOnClickListener { startActivity(Intent(this, SyncAuthorizationActivity::class.java)) }
         binding.enrollmentButton.setOnClickListener { startActivity(Intent(this, EnrollmentActivity::class.java)) }
+        binding.inviteButton.setOnClickListener { startActivity(Intent(this, ParentInviteActivity::class.java)) }
+        binding.joinButton.setOnClickListener { startActivity(Intent(this, JoinActivity::class.java)) }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) bindCamera() else permissionLauncher.launch(Manifest.permission.CAMERA)
     }
 

@@ -18,5 +18,7 @@
         <Button android:id="@+id/retentionButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Retention policy" />
         <Button android:id="@+id/syncButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Authorized sync" />
         <Button android:id="@+id/enrollmentButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Device enrollment" />
+        <Button android:id="@+id/inviteButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Invite a phone to FTW Ring" />
+        <Button android:id="@+id/joinButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Join FTW Ring" />
     </LinearLayout>
 </LinearLayout>
