@@ -1,13 +1,15 @@
 package com.ftw.ring.camera
 
-import android.content.Intent
-import android.net.Uri
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.ftw.connectivity.android.AwareController
 
 class JoinActivity : AppCompatActivity() {
-    private var probe: WifiAwareDiscoveryProbe? = null
+    private var coordinator: AwareSessionCoordinator? = null
     private var invitation: JoinInvitation? = null
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -32,7 +34,18 @@ class JoinActivity : AppCompatActivity() {
         else { status.text = "Verified parent: ${invite.parentDeviceId}\nNetwork: ${invite.networkId}\nRole: ${invite.childRole}\nChoose a local route."; join.isEnabled = true }
         action.setOnClickListener {
             when (choices.checkedRadioButtonId) {
-                aware.id -> { probe?.close(); probe = WifiAwareDiscoveryProbe(this) { status.text = "Wi-Fi Aware: $it" }; status.text = "Wi-Fi Aware: checking support, permission, and availability…"; probe!!.startSearch() }
+                aware.id -> {
+                    val permission = if (android.os.Build.VERSION.SDK_INT >= 33) Manifest.permission.NEARBY_WIFI_DEVICES else Manifest.permission.ACCESS_FINE_LOCATION
+                    if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(arrayOf(permission), AWARE_PERMISSION_REQUEST)
+                        status.text = "Wi-Fi Aware: grant Nearby Wi-Fi permission, then press Check selected route again."
+                    } else if (invite != null && invite.verify()) {
+                        coordinator?.close()
+                        coordinator = AwareSessionCoordinator(this, invite, AwareController.Role.SUBSCRIBER) { state, peer -> runOnUiThread { status.text = "Wi-Fi Aware: $state${peer?.let { " ($it)" } ?: ""}" } }
+                        status.text = "Wi-Fi Aware: starting authenticated search…"
+                        coordinator!!.start()
+                    }
+                }
                 ble.id -> status.text = "BLE selected. The next step is parent authentication over the local GATT session."
                 localWifi.id -> status.text = "Local Wi-Fi selected. Use an authorized local network or parent hotspot; no password bypass is attempted."
                 internet.id -> status.text = "Internet selected. FTW will use HTTPS only after an authorized route is available."
@@ -41,5 +54,6 @@ class JoinActivity : AppCompatActivity() {
         join.setOnClickListener { getPreferences(MODE_PRIVATE).edit().putString("ftw.invitation", invite?.toJson()).putString("ftw.transport", (choices.findViewById<RadioButton>(choices.checkedRadioButtonId)?.tag as? String) ?: "wifi_aware").apply(); Toast.makeText(this, "Invitation saved; parent approval is still required", Toast.LENGTH_LONG).show() }
         setContentView(ScrollView(this).apply { addView(root) })
     }
-    override fun onDestroy() { probe?.close(); super.onDestroy() }
+    override fun onDestroy() { coordinator?.close(); super.onDestroy() }
+    companion object { private const val AWARE_PERMISSION_REQUEST = 9401 }
 }
