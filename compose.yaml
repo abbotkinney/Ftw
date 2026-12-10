@@ -1,0 +1,23 @@
+services:
+  viewer:
+    build:
+      context: .
+      dockerfile: infra/docker/dev.Dockerfile
+    working_dir: /workspace/FTW/viewer
+    command: bash -lc 'npm ci && npm run dev -- --host 0.0.0.0 --port 3000 --strictPort'
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/workspace/FTW
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/dev.Dockerfile
+    profiles: [backend]
+    working_dir: /workspace/FTW/backend-cloudflare
+    command: bash -lc 'npm ci && npm run dev -- --ip 0.0.0.0'
+    ports:
+      - "8787:8787"
+    volumes:
+      - .:/workspace/FTW

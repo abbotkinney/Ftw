@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.FtwRing" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#8BC34A</item>
+        <item name="android:navigationBarColor">#101214</item>
+        <item name="android:statusBarColor">#101214</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <string name="app_name">FTW Ring</string>
+</resources>

@@ -1,0 +1,32 @@
+{
+  "name": "FTW Ring and Venice Bridge",
+  "image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/rust:1": { "version": "latest" },
+    "ghcr.io/devcontainers/features/android-sdk:2": {
+      "platforms": "35",
+      "buildTools": "35.0.0",
+      "ndk": "26.3.11579264"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fwcd.kotlin",
+        "vscjava.vscode-gradle",
+        "redhat.java",
+        "rust-lang.rust-analyzer",
+        "ms-azuretools.vscode-docker",
+        "dbaeumer.vscode-eslint"
+      ],
+      "settings": {
+        "java.configuration.updateBuildConfiguration": "automatic",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+  "forwardPorts": [3000, 8787],
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "remoteUser": "vscode"
+}

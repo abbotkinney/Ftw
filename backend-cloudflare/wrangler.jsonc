@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ftw-ring-enrollment",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["17 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ftw-ring-events",
+      "database_id": "REPLACE_AFTER_WRANGLER_D1_CREATE"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "ftw-ring-media"
+    }
+  ],
+  "secrets": { "required": ["FTW_OWNER_TOKEN"] }
+}

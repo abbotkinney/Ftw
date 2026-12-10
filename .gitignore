@@ -1,0 +1,43 @@
+# Android and Gradle
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+.kotlin/
+
+# Node and Vite
+**/node_modules/
+viewer/dist/
+viewer/.vercel/
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/.pytest_cache/
+*.py[cod]
+
+# Cloudflare local state
+backend-cloudflare/.wrangler/
+backend-cloudflare/.dev.vars
+
+# Rust
+**/target/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/*.local.json
+
+# Secrets and generated media
+*.pem
+*.key
+*.p12
+*.sqlite3
+*.db
+*.mp4
+*.ftwclip

@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "fwcd.kotlin",
+    "vscjava.vscode-gradle",
+    "redhat.java",
+    "rust-lang.rust-analyzer",
+    "ms-azuretools.vscode-docker",
+    "dbaeumer.vscode-eslint"
+  ]
+}

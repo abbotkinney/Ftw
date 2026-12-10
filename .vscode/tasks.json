@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FTW: test Kotlin modules",
+      "type": "shell",
+      "command": "./gradlew :core:test :android:testDebugUnitTest :android-camera:testDebugUnitTest",
+      "problemMatcher": []
+    },
+    {
+      "label": "FTW: build debug APK",
+      "type": "shell",
+      "command": "./gradlew :android-camera:assembleDebug",
+      "problemMatcher": []
+    },
+    {
+      "label": "FTW: build viewer",
+      "type": "shell",
+      "command": "npm run build",
+      "options": { "cwd": "${workspaceFolder}/viewer" },
+      "problemMatcher": []
+    },
+    {
+      "label": "FTW: check Worker",
+      "type": "shell",
+      "command": "npm run check",
+      "options": { "cwd": "${workspaceFolder}/backend-cloudflare" },
+      "problemMatcher": []
+    }
+  ]
+}
