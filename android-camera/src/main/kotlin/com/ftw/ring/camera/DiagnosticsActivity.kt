@@ -40,7 +40,12 @@ class DiagnosticsActivity : AppCompatActivity() {
                     "Synced: ${counts[EventState.SYNCED] ?: 0}\n" +
                     "Corrupt: ${counts[EventState.CORRUPT] ?: 0}\n" +
                     "Encrypted storage: ${files.sumOf { it.length() } / 1024} KiB\n" +
-                    "Temporary recordings awaiting recovery: $temporary"
+                    "Temporary recordings awaiting recovery: $temporary\n\n" +
+                    "Node telemetry (local readings)\n" +
+                    TelemetryCollector.describe(
+                        TelemetryCollector(this@DiagnosticsActivity, DeviceIdentityStore(this@DiagnosticsActivity).deviceId)
+                            .read(motion = null, cameraOn = false, recording = false, awarePeer = false,
+                                  hubLinked = false, intervalMinutes = 5))
             }
             report.text = text
         }
